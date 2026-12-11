@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial Escolar 2026 · Escuela N° 1-657 “India Magdalena”</title>
+  <meta name="description" content="Memoria digital del ciclo lectivo 2026 de la Escuela N° 1-657 “India Magdalena”.">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== MENÚ FIJO ========== -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="Ir al inicio">
+    <img src="logo.jpg" alt="Logo de la escuela" width="40" height="40">
+    <span>Historial 2026</span>
+  </a>
+  <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+  <!-- Los enlaces se generan desde script.js (CATEGORIES) -->
+  <nav><ul class="nav__list" id="navList"></ul></nav>
+</header>
+
+<main>
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__content">
+      <img class="hero__logo" src="logo.jpg" alt="Logo Escuela India Magdalena" width="132" height="132">
+      <p class="hero__school">Escuela N° 1-657 “India Magdalena”</p>
+      <h1>Historial Escolar <span>2026</span></h1>
+      <p class="hero__motto" id="heroMotto"></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#recientes">Recorrer el año</a>
+        <a class="btn btn--ghost" id="formLink" href="#" target="_blank" rel="noopener">Sumar un acontecimiento</a>
+      </div>
+    </div>
+    <div class="textile" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========== INICIO: ÚLTIMOS ACONTECIMIENTOS ========== -->
+  <section class="section" id="recientes">
+    <header class="section__head">
+      <h2>Lo que vivimos este año</h2>
+      <p>Una memoria construida entre todos: familias, estudiantes, docentes y directivos. Estos son los últimos momentos registrados.</p>
+    </header>
+    <div class="grid" id="grid-recientes"></div>
+  </section>
+
+  <!-- Las demás secciones se crean desde script.js -->
+  <div id="sections"></div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="textile" aria-hidden="true"></div>
+  <div class="footer__inner">
+    <img src="logo.jpg" alt="Logo de la escuela" width="84" height="84">
+    <div>
+      <p class="footer__school">Escuela N° 1-657 “India Magdalena”</p>
+      <p class="footer__motto" id="footMotto"></p>
+      <p class="footer__year">Ciclo lectivo 2026 · Historial 2026</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== MODAL / GALERÍA ========== -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="modal__close" id="mClose" aria-label="Cerrar">&times;</button>
+  <div class="modal__gallery">
+    <img id="mImg" alt="">
+    <button class="gbtn gbtn--prev" id="mPrev" aria-label="Foto anterior">&#8249;</button>
+    <button class="gbtn gbtn--next" id="mNext" aria-label="Foto siguiente">&#8250;</button>
+    <div class="modal__thumbs" id="mThumbs"></div>
+  </div>
+  <div class="modal__body">
+    <p class="chip" id="mCat"></p>
+    <h3 id="mTitle"></h3>
+    <p class="meta" id="mMeta"></p>
+    <p class="modal__text" id="mText"></p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
