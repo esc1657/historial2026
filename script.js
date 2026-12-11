@@ -7,7 +7,7 @@
 const CONFIG = {
   // URL de la implementación de Apps Script (termina en /exec). Ver Code.gs.
   // Mientras esté vacía, el sitio muestra eventos de ejemplo.
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbz1K6z43JtC1_EvbGVGesf1p2eCm0rmVRixka93ilcJhBo3WE01p1_c3j0u1Nv_WMMF1Q/exec",
   FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSd-HzuouM66mlkn2AoI8hpugGR_D0Aviyg8uB79NCcPFYubUQ/viewform?usp=header",
   MOTTO: "Cada experiencia compartida es parte de nuestra historia.", // ← reemplazar por la frase institucional
   HERO_IMAGE: "" // opcional: foto de la comunidad, ej. "hero.jpg"
