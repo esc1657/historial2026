@@ -29,8 +29,7 @@ const CATEGORIES = [
     intro: "Movimiento, arte y juego en la vida cotidiana de la escuela." },
   { key: "encuentros",   label: "Participación de encuentros y exposiciones",        short: "Encuentros",    match: ["encuentro", "exposicion"],
     intro: "Cuando la escuela salió a mostrar y compartir su trabajo." },
-  { key: "distinciones", label: "Distinciones",                                      short: "Distinciones",  match: ["distincion", "reconocimiento", "premio"],
-    intro: "Logros y reconocimientos que celebramos." }
+ 
 ];
 
 /* ---------- Utilidades ---------- */
