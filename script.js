@@ -11,6 +11,7 @@ const CONFIG = {
   FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSd-HzuouM66mlkn2AoI8hpugGR_D0Aviyg8uB79NCcPFYubUQ/viewform?usp=header",
   MOTTO: "Cada experiencia compartida es parte de nuestra historia.", // ← reemplazar por la frase institucional
   HERO_IMAGE: "" // opcional: foto de la comunidad, ej. "hero.jpg"
+
 };
 
 /* ---------- 2) CATEGORÍAS ----------
@@ -28,8 +29,7 @@ const CATEGORIES = [
   { key: "deportivas",   label: "Actividades deportivas, culturales y recreativas",  short: "Deporte y cultura", match: ["deportiv", "cultural", "recreativ"],
     intro: "Movimiento, arte y juego en la vida cotidiana de la escuela." },
   { key: "encuentros",   label: "Participación de encuentros y exposiciones",        short: "Encuentros",    match: ["encuentro", "exposicion"],
-    intro: "Cuando la escuela salió a mostrar y compartir su trabajo." },
- 
+    intro: "Cuando la escuela salió a mostrar y compartir su trabajo." }
 ];
 
 /* ---------- Utilidades ---------- */
@@ -51,7 +51,13 @@ async function loadEvents() {
   const json = await res.json();
   return (json.events || []).map(e => ({ ...e, cat: catOf(e.categoria), fotos: e.fotos || [] }))
     .filter(e => e.cat) // ignora registros sin categoría reconocible
-    .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")); // más reciente primero; sin fecha al final
+    .sort((a, b) => {
+      // Orden cronológico: del más antiguo al más reciente; los registros sin fecha van al final.
+      if (!a.fecha && !b.fecha) return 0;
+      if (!a.fecha) return 1;
+      if (!b.fecha) return -1;
+      return a.fecha.localeCompare(b.fecha);
+    });
 }
 
 function demoEvents() {
@@ -75,7 +81,6 @@ function buildSkeleton() {
       <div class="grid" id="grid-${c.key}">${'<div class="skeleton"></div>'.repeat(3)}</div>
     </section>`).join("");
   $("#heroMotto").textContent = $("#footMotto").textContent = CONFIG.MOTTO;
-  $("#formLink").href = CONFIG.FORM_URL;
   if (CONFIG.HERO_IMAGE) $("#heroBg").style.backgroundImage =
     `linear-gradient(180deg,rgba(18,61,64,.55),rgba(18,61,64,.9)),url("${CONFIG.HERO_IMAGE}")`;
 }
@@ -107,7 +112,9 @@ function render() {
   const fill = (id, list) => {
     $(id).innerHTML = list.length ? list.map(e => cardHTML(e, EVENTS.indexOf(e))).join("") : emptyHTML();
   };
-  fill("#grid-recientes", EVENTS.slice(0, 6));
+  // Inicio: los 6 acontecimientos más recientes con fecha, mostrados en orden cronológico
+  const dated = EVENTS.filter(e => e.fecha);
+  fill("#grid-recientes", dated.length ? dated.slice(-6) : EVENTS.slice(0, 6));
   CATEGORIES.forEach(c => fill("#grid-" + c.key, EVENTS.filter(e => e.cat === c)));
 }
 
